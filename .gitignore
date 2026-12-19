@@ -1,0 +1,54 @@
+# Dataset (download via scripts/download_dataset.py)
+dataset/
+*.zip
+
+# Generated inference outputs & user uploads
+results/uploads/
+results/predictions/
+
+# Keep trained best weights for instant inference, ignore redundant run artifacts
+runs/*
+!runs/detect/
+runs/detect/*
+!runs/detect/ppe_yolo/
+runs/detect/ppe_yolo/*
+!runs/detect/ppe_yolo/weights/
+runs/detect/ppe_yolo/weights/*
+!runs/detect/ppe_yolo/weights/best.pt
+
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Microsoft Office temporary lock files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# Personal report documents & generator (keep local copies, exclude from repo)
+report/*.pdf
+report/*.docx
+report/build_report.py

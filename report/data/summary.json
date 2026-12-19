@@ -1,0 +1,585 @@
+{
+  "environment": {
+    "os": "Windows 11 (10.0.26200)",
+    "python": "3.13.3",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "ultralytics": "8.4.197",
+    "opencv": "5.0.0",
+    "sklearn": "1.9.1",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "gpu_mem_gb": 6.0,
+    "yolo_ckpt_mb": 5.49,
+    "resnet_ckpt_mb": 44.81
+  },
+  "splits": {
+    "train": {
+      "images": 1132,
+      "label_files": 1142,
+      "orphan_labels": 10,
+      "objects": 9098,
+      "crops": 9098
+    },
+    "val": {
+      "images": 143,
+      "label_files": 143,
+      "orphan_labels": 0,
+      "objects": 1172,
+      "crops": 1172
+    },
+    "test": {
+      "images": 141,
+      "label_files": 141,
+      "orphan_labels": 0,
+      "objects": 1251,
+      "crops": 1251
+    }
+  },
+  "duplicate_audit": {
+    "val": {
+      "exact_duplicates": 0,
+      "near_duplicates": 14
+    },
+    "test": {
+      "exact_duplicates": 0,
+      "near_duplicates": 14
+    },
+    "threshold_bits": 4
+  },
+  "yolo_training": {
+    "epochs": 30,
+    "train_time_s": 1816.33,
+    "best_epoch": 28,
+    "best_val_map50": 0.55141,
+    "best_val_map50_95": 0.27296,
+    "first_val_map50": 0.35241,
+    "first_val_map50_95": 0.1665,
+    "last5_change_map50_95": 0.002599999999999991,
+    "loss_first": {
+      "train/box_loss": 1.9746,
+      "train/cls_loss": 2.65631,
+      "train/dfl_loss": 1.9819
+    },
+    "loss_last": {
+      "train/box_loss": 1.49019,
+      "train/cls_loss": 0.96385,
+      "train/dfl_loss": 1.55844
+    },
+    "max_lr": 0.000622611
+  },
+  "yolo_params": 2607313,
+  "yolo_test": {
+    "precision": 0.5928306423511454,
+    "recall": 0.4938124293130988,
+    "mAP50": 0.5095184022054998,
+    "mAP50_95": 0.26054384588657137,
+    "speed_ms": {
+      "preprocess": 0.3483588652477223,
+      "inference": 6.205716312174348,
+      "loss": 0.0008177305823555282,
+      "postprocess": 1.031728368706618
+    }
+  },
+  "yolo_cm_diag_norm": {
+    "helmet": 0.958,
+    "gloves": 0.877,
+    "vest": 0.927,
+    "boots": 0.905,
+    "goggles": 0.904,
+    "none": 0.738,
+    "Person": 0.903,
+    "no_helmet": 0.675,
+    "no_goggle": 0.697,
+    "no_gloves": 0.603,
+    "no_boots": 0.348
+  },
+  "yolo_cm_missed_norm": {
+    "helmet": 0.005,
+    "gloves": 0.055,
+    "vest": 0.011,
+    "boots": 0.047,
+    "goggles": 0.019,
+    "none": 0.154,
+    "Person": 0.042,
+    "no_helmet": 0.225,
+    "no_goggle": 0.182,
+    "no_gloves": 0.31,
+    "no_boots": 0.348
+  },
+  "yolo_test_clean": {
+    "precision": 0.6845085691084913,
+    "recall": 0.48017263623627354,
+    "mAP50": 0.4953612927867845,
+    "mAP50_95": 0.25024711449207665
+  },
+  "resnet_params": 11182155,
+  "resnet_test": {
+    "n": 1251,
+    "accuracy": 0.8760991207034372,
+    "macro": {
+      "precision": 0.7850881277926068,
+      "recall": 0.7827611423953545,
+      "f1-score": 0.781407628600897,
+      "support": 1251.0
+    },
+    "weighted": {
+      "precision": 0.8775551912555144,
+      "recall": 0.8760991207034372,
+      "f1-score": 0.8752905888003569,
+      "support": 1251.0
+    }
+  },
+  "resnet_top_confusions": [
+    [
+      "boots",
+      "gloves",
+      17
+    ],
+    [
+      "no_goggle",
+      "no_helmet",
+      11
+    ],
+    [
+      "Person",
+      "vest",
+      9
+    ],
+    [
+      "none",
+      "Person",
+      7
+    ],
+    [
+      "no_boots",
+      "boots",
+      6
+    ],
+    [
+      "none",
+      "no_gloves",
+      6
+    ],
+    [
+      "gloves",
+      "no_goggle",
+      5
+    ],
+    [
+      "no_boots",
+      "no_gloves",
+      5
+    ]
+  ],
+  "resnet_diag": {
+    "Person": [
+      219,
+      236
+    ],
+    "boots": [
+      184,
+      211
+    ],
+    "gloves": [
+      148,
+      163
+    ],
+    "goggles": [
+      48,
+      52
+    ],
+    "helmet": [
+      181,
+      192
+    ],
+    "no_boots": [
+      8,
+      23
+    ],
+    "no_gloves": [
+      47,
+      58
+    ],
+    "no_goggle": [
+      19,
+      33
+    ],
+    "no_helmet": [
+      28,
+      40
+    ],
+    "none": [
+      41,
+      65
+    ],
+    "vest": [
+      173,
+      178
+    ]
+  },
+  "resnet_test_clean": {
+    "n": 1156,
+    "accuracy": 0.8667820069204152,
+    "macro_f1": 0.7764139944476809
+  },
+  "resnet_training": {
+    "epochs_run": 17,
+    "best_epoch": 12,
+    "best_val_f1": 0.8387648382760275,
+    "best_val_acc": 0.9018771331058021,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.7965,
+        "train_accuracy": 0.7741,
+        "train_macro_f1": 0.6787,
+        "val_loss": 0.4966,
+        "val_accuracy": 0.8336,
+        "val_macro_f1": 0.7306
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.5029,
+        "train_accuracy": 0.8591,
+        "train_macro_f1": 0.7877,
+        "val_loss": 0.4402,
+        "val_accuracy": 0.8558,
+        "val_macro_f1": 0.7397
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.4039,
+        "train_accuracy": 0.8883,
+        "train_macro_f1": 0.8254,
+        "val_loss": 0.4798,
+        "val_accuracy": 0.8558,
+        "val_macro_f1": 0.7712
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.3207,
+        "train_accuracy": 0.9073,
+        "train_macro_f1": 0.8588,
+        "val_loss": 0.4306,
+        "val_accuracy": 0.8805,
+        "val_macro_f1": 0.7967
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.2776,
+        "train_accuracy": 0.9208,
+        "train_macro_f1": 0.8746,
+        "val_loss": 0.44,
+        "val_accuracy": 0.878,
+        "val_macro_f1": 0.7942
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.2296,
+        "train_accuracy": 0.9356,
+        "train_macro_f1": 0.9059,
+        "val_loss": 0.485,
+        "val_accuracy": 0.8669,
+        "val_macro_f1": 0.771
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.1872,
+        "train_accuracy": 0.9468,
+        "train_macro_f1": 0.9175,
+        "val_loss": 0.4473,
+        "val_accuracy": 0.8814,
+        "val_macro_f1": 0.7772
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.1052,
+        "train_accuracy": 0.9705,
+        "train_macro_f1": 0.9527,
+        "val_loss": 0.4225,
+        "val_accuracy": 0.8925,
+        "val_macro_f1": 0.8204
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.0708,
+        "train_accuracy": 0.9825,
+        "train_macro_f1": 0.9717,
+        "val_loss": 0.4452,
+        "val_accuracy": 0.8882,
+        "val_macro_f1": 0.802
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.0691,
+        "train_accuracy": 0.9814,
+        "train_macro_f1": 0.9709,
+        "val_loss": 0.4605,
+        "val_accuracy": 0.8951,
+        "val_macro_f1": 0.8227
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.0472,
+        "train_accuracy": 0.9883,
+        "train_macro_f1": 0.983,
+        "val_loss": 0.4706,
+        "val_accuracy": 0.8925,
+        "val_macro_f1": 0.7964
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.0571,
+        "train_accuracy": 0.9855,
+        "train_macro_f1": 0.978,
+        "val_loss": 0.432,
+        "val_accuracy": 0.9019,
+        "val_macro_f1": 0.8388
+      },
+      {
+        "epoch": 13,
+        "train_loss": 0.0477,
+        "train_accuracy": 0.9882,
+        "train_macro_f1": 0.9822,
+        "val_loss": 0.4571,
+        "val_accuracy": 0.8908,
+        "val_macro_f1": 0.8107
+      },
+      {
+        "epoch": 14,
+        "train_loss": 0.0391,
+        "train_accuracy": 0.9889,
+        "train_macro_f1": 0.9824,
+        "val_loss": 0.4662,
+        "val_accuracy": 0.8857,
+        "val_macro_f1": 0.799
+      },
+      {
+        "epoch": 15,
+        "train_loss": 0.0457,
+        "train_accuracy": 0.9882,
+        "train_macro_f1": 0.9812,
+        "val_loss": 0.5494,
+        "val_accuracy": 0.8763,
+        "val_macro_f1": 0.7945
+      },
+      {
+        "epoch": 16,
+        "train_loss": 0.0232,
+        "train_accuracy": 0.9944,
+        "train_macro_f1": 0.9925,
+        "val_loss": 0.4621,
+        "val_accuracy": 0.8933,
+        "val_macro_f1": 0.8132
+      },
+      {
+        "epoch": 17,
+        "train_loss": 0.0168,
+        "train_accuracy": 0.9968,
+        "train_macro_f1": 0.996,
+        "val_loss": 0.4834,
+        "val_accuracy": 0.8925,
+        "val_macro_f1": 0.8105
+      }
+    ]
+  },
+  "same_object": {
+    "objects": 1251,
+    "found_rate": 0.6706634692246203,
+    "yolo_acc": 0.6666666666666666,
+    "resnet_on_yolo_acc": 0.6602717825739408,
+    "yolo_macro_f1": 0.527548052953387,
+    "resnet_macro_f1": 0.5221235844443026,
+    "yolo_label_acc_when_found": 0.9940405244338498,
+    "resnet_label_acc_when_found": 0.9845053635280095,
+    "only_yolo_correct": 9,
+    "only_resnet_correct": 1,
+    "mcnemar_p": 0.021484375
+  },
+  "same_object_per_class": [
+    {
+      "true": "helmet",
+      "objects": 192,
+      "found": 0.896,
+      "yolo_acc": 0.891,
+      "resnet_acc": 0.885
+    },
+    {
+      "true": "gloves",
+      "objects": 163,
+      "found": 0.699,
+      "yolo_acc": 0.693,
+      "resnet_acc": 0.693
+    },
+    {
+      "true": "vest",
+      "objects": 178,
+      "found": 0.865,
+      "yolo_acc": 0.86,
+      "resnet_acc": 0.843
+    },
+    {
+      "true": "boots",
+      "objects": 211,
+      "found": 0.649,
+      "yolo_acc": 0.649,
+      "resnet_acc": 0.64
+    },
+    {
+      "true": "goggles",
+      "objects": 52,
+      "found": 0.75,
+      "yolo_acc": 0.75,
+      "resnet_acc": 0.75
+    },
+    {
+      "true": "none",
+      "objects": 65,
+      "found": 0.431,
+      "yolo_acc": 0.415,
+      "resnet_acc": 0.4
+    },
+    {
+      "true": "Person",
+      "objects": 236,
+      "found": 0.826,
+      "yolo_acc": 0.822,
+      "resnet_acc": 0.818
+    },
+    {
+      "true": "no_helmet",
+      "objects": 40,
+      "found": 0.0,
+      "yolo_acc": 0.0,
+      "resnet_acc": 0.0
+    },
+    {
+      "true": "no_goggle",
+      "objects": 33,
+      "found": 0.0,
+      "yolo_acc": 0.0,
+      "resnet_acc": 0.0
+    },
+    {
+      "true": "no_gloves",
+      "objects": 58,
+      "found": 0.0,
+      "yolo_acc": 0.0,
+      "resnet_acc": 0.0
+    },
+    {
+      "true": "no_boots",
+      "objects": 23,
+      "found": 0.0,
+      "yolo_acc": 0.0,
+      "resnet_acc": 0.0
+    }
+  ],
+  "hybrid_batch": {
+    "images": 141,
+    "detections": 1030,
+    "agreement": 0.9679611650485437,
+    "mean_yolo_conf": 0.6204208737864078,
+    "mean_resnet_conf": 0.9806770873786408,
+    "per_class": [
+      {
+        "yolo_class": "Person",
+        "n": 237,
+        "agree": 0.983
+      },
+      {
+        "yolo_class": "boots",
+        "n": 167,
+        "agree": 0.97
+      },
+      {
+        "yolo_class": "gloves",
+        "n": 152,
+        "agree": 0.954
+      },
+      {
+        "yolo_class": "goggles",
+        "n": 49,
+        "agree": 1.0
+      },
+      {
+        "yolo_class": "helmet",
+        "n": 184,
+        "agree": 0.978
+      },
+      {
+        "yolo_class": "no_gloves",
+        "n": 7,
+        "agree": 0.857
+      },
+      {
+        "yolo_class": "no_helmet",
+        "n": 1,
+        "agree": 1.0
+      },
+      {
+        "yolo_class": "none",
+        "n": 49,
+        "agree": 0.918
+      },
+      {
+        "yolo_class": "vest",
+        "n": 184,
+        "agree": 0.957
+      }
+    ],
+    "top_disagreements": [
+      [
+        "boots",
+        "gloves",
+        5
+      ],
+      [
+        "vest",
+        "Person",
+        4
+      ],
+      [
+        "gloves",
+        "boots",
+        4
+      ],
+      [
+        "helmet",
+        "gloves",
+        3
+      ],
+      [
+        "Person",
+        "vest",
+        3
+      ],
+      [
+        "vest",
+        "none",
+        2
+      ]
+    ]
+  },
+  "timing": [
+    {
+      "Model": "YOLO11n",
+      "Input": "Full image (640x640)",
+      "Samples": 141,
+      "Average Time (ms)": 12.607423404296377,
+      "Median Time (ms)": 9.823599999435828,
+      "P95 Time (ms)": 16.130100000737002,
+      "Throughput (per second)": 79.31834824070543
+    },
+    {
+      "Model": "ResNet18",
+      "Input": "One object crop (224x224)",
+      "Samples": 1251,
+      "Average Time (ms)": 2.2155537969900223,
+      "Median Time (ms)": 2.0004000016342616,
+      "P95 Time (ms)": 3.435300001001451,
+      "Throughput (per second)": 451.35442044267523
+    }
+  ]
+}
